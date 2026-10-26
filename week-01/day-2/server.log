@@ -1,0 +1,20 @@
+024-10-16 09:00  INFO server started
+2024-10-16 09:01  ERROR user=sara
+2024-10-16 09:03  ERROR user=mobina
+2024-10-16 09:04  INFO server started user=ali
+2024-10-16 09:05  WARNING  user=sara
+2024-10-16 09:06  ERROR user=sara
+2024-10-16 09:07  INFO server started user=ali
+2024-10-16 09:08  DEBUG user=sara
+2024-10-16 09:09  ERROR user=sara
+2024-10-16 09:10  WARNING  user=sara
+2024-10-16 09:11 INFO server started user=ali
+2024-10-16 09:12  DEBUG user=sara
+2024-10-16 09:13 INFO server user=mobina
+2024-10-16 09:14  INFO server user=mobina
+2024-10-16 09:15  INFO server user=mobina
+2024-10-16 09:16  DEBUG user=mobina
+2024-10-16 09:17 INFO server user=sara
+2024-10-16 09:18  INFO server user=sara
+2024-10-16 09:19  ERROR user=ali
+2024-10-16 09:20  ERROR user=ali
