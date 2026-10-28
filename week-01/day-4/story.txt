@@ -1,2 +1,3 @@
 Hi my name is mobina.
 I am a computer  student.
+Learn Agentic AI and build practical AI agents.
