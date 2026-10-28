@@ -1,0 +1,17 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# secrets - never commit these
+.env
+*.key
+
+# os / editor noise
+.DS_Store
+thumbes.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
