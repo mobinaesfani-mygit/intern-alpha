@@ -1,4 +1,5 @@
 Hi my name is mobina.
 I am a computer  student.
 Learn Agentic AI and build practical AI agents.
- from zero to shipping LLM agents.
+from zero to shipping LLM agents.
+Environment : Windows 11 + WSL2 Ubuntu
