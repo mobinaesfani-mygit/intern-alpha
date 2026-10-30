@@ -56,4 +56,32 @@ while True:
 
     # tool 2 : Tip calculator
 
-    #elif choise
+    elif choice == "2":
+        print("-- Tip calculator --")
+
+        bill = float(input("Bill amount: "))
+        tip_percent = float(input("Tip percentage: "))
+        people = int(input("Number of people: "))
+
+        tip = bill * tip_percent / 100
+        total = bill + tip
+        per_person = total / people
+
+        print(f"Tip: {tip:,.2f}")
+        print(f"Total: {total:,.2f}")
+        print(f"Per person: {per_person:,.2f}")
+
+        # tool 3 : text states
+    
+    elif choice == "3":
+        print("-- text state --")
+
+
+
+
+    elif choice == "q":
+        print("Goodbye from terminal-toolkit. keep shipping!")
+        break
+
+    else:
+        print(f"'{choise}' is not a valid option.")    
