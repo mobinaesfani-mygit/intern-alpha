@@ -4,7 +4,7 @@ This file contains the manual tests for the terminal-toolkit project.
 
 ## Test Cases
 
-#| Tool| Input| Expected Result| Actual Result| Pass
+0| Tool| Input| Expected Result| Actual Result| Pass
 1| Menu| "x"| Invalid option message| "'x' is not a valid option."| Yes
 2| Menu| "q"| Exit with goodbye message| Goodbye message displayed| Yes
 3| Converter| "c2f, 100"| "212.00 F"| "212.00 F"| Yes
