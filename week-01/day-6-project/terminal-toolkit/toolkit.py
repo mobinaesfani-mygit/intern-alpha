@@ -71,10 +71,48 @@ while True:
         print(f"Total: {total:,.2f}")
         print(f"Per person: {per_person:,.2f}")
 
-        # tool 3 : text states
     
     elif choice == "3":
-        print("-- text state --")
+        print("-- Text stats --")
+
+        text = input("Enter a line of text: ")
+
+        characters = len(text)
+        characters_no_spaces = len(text.replace(" ", ""))
+
+        words = text.split()
+        word_count = len(words)
+
+        sentences = text.count(".") + text.count("?") + text.count("!")
+
+        total_length = 0
+        longest_word = ""
+        index = 0
+
+        while index < word_count:
+            word = words[index]
+
+            total_length += len(word)
+
+            if len(word) > len(longest_word):
+                longest_word = word
+
+            index += 1
+
+        if word_count > 0:
+            average_length = total_length / word_count
+            reading_time = word_count / 200 * 60
+
+            print(f"Characters: {characters}")
+            print(f"Characters without spaces: {characters_no_spaces}")
+            print(f"Word count: {word_count}")
+            print(f"Average word length: {average_length:.1f}")
+            print(f"Longest word: {longest_word}")
+            print(f"Sentence count: {sentences}")
+            print(f"Reading time: {reading_time:.1f} seconds")
+
+        else:
+            print("No words found.")
 
 
 
