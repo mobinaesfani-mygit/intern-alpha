@@ -1,0 +1,30 @@
+  408  git commit -m "docs(project-01): edit Test.md"
+  409  git push
+  410  cd ~
+  411  cd /h
+  412  cd /home/mobina/code/
+  413  ls
+  414  mkdir -p drill/w01
+  415  cd drill/w01/
+  416  uv init --vcs none
+  417  ls -la
+  418  touch main.py
+  419  nano main.py 
+  420  uv run python main.py 
+  421  git init
+  422  touch .gitignore
+  423  nano .gitignore 
+  424  git status
+  425  git add .gitignore .python-version README.md pyproject.toml src/ uv.lock 
+  426  git status
+  427  git commit -m "chore: initialaize python drill project"
+  428  git status
+  429  git add
+  430  git add main.py 
+  431  git commit -m "feat: print user name and python version"
+  432  git status
+  433  git check-ignore -v .venv
+  434  git log --oneline
+  435  cd ..
+  436  cd intern-alpha/
+  437  history | tail -n 30 > week-01/day-7/drill_a.txt 
