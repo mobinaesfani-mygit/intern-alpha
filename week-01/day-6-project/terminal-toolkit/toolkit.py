@@ -129,4 +129,4 @@ while True:
         break
 
     else:
-        print(f"'{choise}' is not a valid option.")    
+        print(f"'{choice}' is not a valid option.")    
