@@ -4,13 +4,17 @@ A tiny command-line multi-tool: unit converter, tip calculator, and text stats.
 
 Built in Week 01 of INTERN.EXE (ALPHA track).
 
-[menu](docs/menu.png)
+![menu](docs/menu.png)
+
 
 ## Features
 
 - Unit converter: C/F, km/mi, kg/lb
+![Unit_converte](docs/Unit_converte.png)
 - Tip calculator with per-person split
+![Tip_calculator](docs/Tip_calculator.png)
 - Text statistics with reading time
+![Text_states](docs/Text_states.png)
 
 ## Requirements
 
