@@ -59,18 +59,25 @@ while True:
     elif choice == "2":
         print("-- Tip calculator --")
 
-        bill = float(input("Bill amount: "))
-        tip_percent = float(input("Tip percentage: "))
-        people = int(input("Number of people: "))
+        try:
+            bill = float(input("Bill amount: "))
+            tip_percent = float(input("Tip percentage: "))
+            people = int(input("Number of people: "))
 
-        tip = bill * tip_percent / 100
-        total = bill + tip
-        per_person = total / people
+            if people > 0:
+                tip = bill * tip_percent / 100
+                total = bill + tip
+                per_person = total / people
 
-        print(f"Tip: {tip:,.2f}")
-        print(f"Total: {total:,.2f}")
-        print(f"Per person: {per_person:,.2f}")
+                print(f"Tip: {tip:,.2f}")
+                print(f"Total: {total:,.2f}")
+                print(f"Per person: {per_person:,.2f}")
 
+            else:
+                print("Number of people must be greater than zero.")
+
+        except ValueError:
+            print("Please enter valid numbers.")
     
     elif choice == "3":
         print("-- Text stats --")
