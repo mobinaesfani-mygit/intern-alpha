@@ -44,11 +44,11 @@ while True:
                 print("unknown command")
 
         case ["teleport", new_x, new_y]:
-            if new_x.lstrip("-").isdigit() and new_y.lstrip("-").isdigit():
+            try:
                 x = int(new_x)
                 y = int(new_y)
                 print(f"at ({x}, {y}) facing {directions[direction_index]}")
-            else:
+            except ValueError:
                 print("unknown command")
 
         case _:
