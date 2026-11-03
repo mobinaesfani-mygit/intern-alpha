@@ -1,0 +1,94 @@
+# Args Lab — Scope and Arguments
+
+
+### Code 1 
+
+**My prediction:**
+
+The output : `10 5`.
+
+**Actual output:**
+
+```text
+10 5
+```
+
+**Explanation:**
+
+The variable `x` inside the function is local. It does not change the global variable `x`.
+
+### Code 2 
+
+**My prediction:**
+
+First call:
+
+```text
+(1, 2, (), 3, {})
+```
+
+Second call:
+
+```text
+(1, 4, (5, 6), 7, {'mode': 'fast'})
+```
+
+**Actual output:**
+
+```text
+(1, 2, (), 3, {})
+(1, 4, (5, 6), 7, {'mode': 'fast'})
+```
+
+**Explanation:**
+
+- `a` gets the first argument.
+- `b` has a default value of `2`.
+- `*rest` collects extra positional arguments into a tuple.
+- `c` is keyword-only because it comes after `*rest`.
+- `**opts` collects extra keyword arguments into a dictionary.
+
+### Code 3 
+
+**My prediction:**
+
+The output : `None`.
+
+**Actual output:**
+
+```text
+None
+```
+
+**Explanation:**
+
+When the condition is false, the function does not reach a return statement. Python returns `None` automatically.
+
+### Code 4
+
+**My prediction:**
+
+The code raise : `TypeError`.
+
+**Actual result:**
+
+```text
+TypeError
+```
+
+**Explanation:**
+
+The `*` makes all arguments after it keyword-only. So `name` must be passed using its name.
+
+Correct call:
+
+```python
+print(k(name="sara"))
+```
+
+Output:
+
+```text
+Sara
+```
+
