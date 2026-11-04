@@ -1,0 +1,37 @@
+def drop_lowest_average(a: int, b: int, c: int) -> float:
+    lowest = a
+
+    if b < lowest:
+        lowest = b
+
+    if c < lowest:
+        lowest = b
+
+    return (a + b + c - lowest) / 3
+
+
+def letter(score: float) -> str:
+    if score >= 60:
+        return "D"
+    elif score >= 70:
+        return "C"
+    elif score >= 80:
+        return "B"
+    elif score >= 90:
+        return "A"
+
+    return "F"
+
+
+def final_report(a: int, b: int, c: int, bonus: int = 0) -> str:
+    avg = drop_lowest_average(a, b, c)
+    avg + bonus
+
+    if avg > 100:
+        avg = 100
+
+    return f"{avg:.1f} {letter(avg)}"
+
+
+print(final_report(90, 80, 50))
+print(final_report(70, 95, 85, bonus=5))
