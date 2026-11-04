@@ -5,7 +5,7 @@ def drop_lowest_average(a: int, b: int, c: int) -> float:
         lowest = b
 
     if c < lowest:
-        lowest = b
+        lowest = c
 
     return (a + b + c - lowest) / 3
 
