@@ -37,3 +37,13 @@ print(final_report(90, 80, 50))
 print(final_report(70, 95, 85, bonus=5))
 
 
+
+assert drop_lowest_average(90, 80, 50) == 85.0
+
+assert drop_lowest_average(70, 95, 85) == 90.0
+
+assert letter(95) == "A"
+
+assert letter(65) == "D"
+
+assert final_report(70, 95, 85, bonus=5) == "95.0 A"
