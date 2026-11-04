@@ -156,7 +156,11 @@ def text_stats(text: str) -> tuple | None:
 
 def run_text_stats() -> None:
     print("-- Text stats --")
-    text = input("Enter a line of text: ")
+    try:
+        text = input("Enter a line of text: ")
+    except EOFError:
+        print("Input ended unexpectedly")
+        return
 
     stats = text_stats(text)
 

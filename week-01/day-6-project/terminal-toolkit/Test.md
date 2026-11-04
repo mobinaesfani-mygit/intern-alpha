@@ -16,8 +16,8 @@ This file contains the manual tests for the terminal-toolkit project.
 | 7 | Tip | "50000, 0, 1" | "Tip: 0.00" | "Tip: 0.00" | Yes |
 | 8 | Text Stats | "Hello world" | 2 words, 11 characters | 2 words, 11 characters | Yes |
 | 9 | Text Stats | Persian sentence | Count words without crashing | Words counted | Yes |
-| 10 | Converter | "c2f, 25" | Convert Celsius to Fahrenheit | "77.00 F" | Yes |
-| 11 | Text Stats | "Hello Python!" | 2 words, 13 characters | 2 words, 13 characters | Yes |
+| 10 | Converter | "c2f, abc" | Handel invalid number | "no crash" | Yes |
+| 11 | Text Stats | crtl+D(end of input) | Handel unexpected end of input | Input ended unexpectedly, no crash | Yes |
 
 ## Test Results
 
