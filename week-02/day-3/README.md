@@ -15,7 +15,8 @@ Today, I completed three tasks:
 
 ### Task B — Refactoring terminal-toolkit
 
-- Refactored the "toolkit.py" project (version 0.3.0).
+- Refactored the existing "terminal-toolkit" project from Week 01, Day 6.
+- Updated "toolkit.py" (version 0.3.0).
 - Organized the program into separate functions.
 - Worked with pure functions such as "tip_breakdown()" and "text_stats()".
 - Changed "text_stats()" to return values instead of printing them.
@@ -41,10 +42,12 @@ uv run python units.py
 ```
 Run the terminal toolkit:
 ```bash
+cd week-01/day-6-project/terminal-toolkit
 uv run python toolkit.py
 ```
 Run the toolkit checks:
 ```bash
+cd week-01/day-6-project/terminal-toolkit
 uv run python checks.py
 ```
 Run the arguments lab:

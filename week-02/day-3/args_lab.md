@@ -3,6 +3,15 @@
 
 ### Code 1 
 
+```bash
+x = 5
+def f():
+    x = 10
+    return x
+
+print(f(), x)
+```
+
 **My prediction:**
 
 The output : `10 5`.
@@ -18,6 +27,12 @@ The output : `10 5`.
 The variable `x` inside the function is local. It does not change the global variable `x`.
 
 ### Code 2 
+```bash
+def g(a, b=2, *rest, c, **opts):
+    return a, b, rest, c, opts
+print(g(1, c=3))
+print(g(1, 4, 5, 6, c=7, mode="fast"))
+```
 
 **My prediction:**
 
@@ -50,6 +65,13 @@ Second call:
 
 ### Code 3 
 
+```bash
+def h(n):
+    if n > 0:
+        return "positive"
+print(h(-1))
+```
+
 **My prediction:**
 
 The output : `None`.
@@ -65,6 +87,12 @@ None
 When the condition is false, the function does not reach a return statement. Python returns `None` automatically.
 
 ### Code 4
+
+```bash
+def k(*, name):
+    return name.title()
+print(k("sara"))
+```
 
 **My prediction:**
 
