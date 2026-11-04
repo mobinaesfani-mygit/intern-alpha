@@ -11,13 +11,13 @@ def drop_lowest_average(a: int, b: int, c: int) -> float:
 
 
 def letter(score: float) -> str:
-    if score >= 60:
+    if score >= 90:
         return "D"
-    elif score >= 70:
-        return "C"
     elif score >= 80:
+        return "C"
+    elif score >= 70:
         return "B"
-    elif score >= 90:
+    elif score >= 60:
         return "A"
 
     return "F"
