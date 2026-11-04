@@ -25,7 +25,7 @@ def letter(score: float) -> str:
 
 def final_report(a: int, b: int, c: int, bonus: int = 0) -> str:
     avg = drop_lowest_average(a, b, c)
-    avg + bonus
+    avg += bonus
 
     if avg > 100:
         avg = 100
