@@ -7,7 +7,7 @@ def drop_lowest_average(a: int, b: int, c: int) -> float:
     if c < lowest:
         lowest = c
 
-    return (a + b + c - lowest) / 3
+    return (a + b + c - lowest) / 2
 
 
 def letter(score: float) -> str:
