@@ -1,0 +1,73 @@
+version = 1
+revision = 5
+requires-python = ">=3.14"
+
+[[package]]
+name = "colorama"
+version = "0.4.6"
+source = { registry = "/home/mobina/pytest-wheels" }
+wheels = [
+    { path = "/home/mobina/pytest-wheels/colorama-0.4.6-py2.py3-none-any.whl" },
+]
+
+[[package]]
+name = "guss-arena"
+version = "0.1.0"
+source = { editable = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=9.2.0" }]
+
+[[package]]
+name = "iniconfig"
+version = "2.3.0"
+source = { registry = "/home/mobina/pytest-wheels" }
+wheels = [
+    { path = "/home/mobina/pytest-wheels/iniconfig-2.3.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "packaging"
+version = "25.0"
+source = { registry = "/home/mobina/pytest-wheels" }
+wheels = [
+    { path = "/home/mobina/pytest-wheels/packaging-25.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "pluggy"
+version = "1.6.0"
+source = { registry = "/home/mobina/pytest-wheels" }
+wheels = [
+    { path = "/home/mobina/pytest-wheels/pluggy-1.6.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "pygments"
+version = "2.19.2"
+source = { registry = "/home/mobina/pytest-wheels" }
+wheels = [
+    { path = "/home/mobina/pytest-wheels/pygments-2.19.2-py3-none-any.whl" },
+]
+
+[[package]]
+name = "pytest"
+version = "9.2.0"
+source = { registry = "/home/mobina/pytest-wheels" }
+dependencies = [
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "iniconfig" },
+    { name = "packaging" },
+    { name = "pluggy" },
+    { name = "pygments" },
+]
+wheels = [
+    { path = "/home/mobina/pytest-wheels/pytest-9.2.0-py3-none-any.whl" },
+]
