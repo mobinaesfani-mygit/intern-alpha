@@ -83,7 +83,7 @@ def gallows(lives_left: int) -> str:
     )
 
 
-def play_hangman(rng: random.Random) -> int:
+def play_hangman(rng: random.Random) -> tuple[int, bool]:
     """Play one game of hangman. Returns points earned."""
     word = rng.choice(WORDS)
     guessed = ""
@@ -93,8 +93,8 @@ def play_hangman(rng: random.Random) -> int:
         print(f"word: {mask_word(word, guessed)}")
         letter = input("guess a letter: ").strip().lower()
         if letter == "q":
-                    print("game cancelled!")
-                    return 0
+             print("game cancelled!")
+             return 0, False
         guessed, _, message = apply_guess(word, guessed, letter)
         if message == "miss":
             lives -= 1
@@ -113,4 +113,4 @@ def play_hangman(rng: random.Random) -> int:
     else:
         print(gallows(lives))
         print(f"you lost. the word was '{word}'. points: {points}")
-    return points
+    return points, won

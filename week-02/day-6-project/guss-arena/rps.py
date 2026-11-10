@@ -34,7 +34,7 @@ def rps_points(player_wins: int, computer_wins: int, target: int = 3) -> int:
     return bonus + 5 * player_wins
 
 
-def play_rps(rng: random.Random, target: int = 3) -> int:
+def play_rps(rng: random.Random, target: int = 3) -> tuple [int, bool]:
     """Play a best-of match against the computer and return points."""
     player_wins = 0
     computer_wins = 0
@@ -62,6 +62,7 @@ def play_rps(rng: random.Random, target: int = 3) -> int:
         round_no += 1
 
     points = rps_points(player_wins, computer_wins, target)
+    won = player_wins >= target
     print(f"match finished. points: {points}")
 
-    return points
+    return points, won

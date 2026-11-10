@@ -47,19 +47,19 @@ def main() -> None:
 
         match choice:
             case "n":
-                points = play_number_game(rng)
+                points , won = play_number_game(rng)
                 total += points
-                wins_number += 1 if points > 0 else 0
+                wins_number += 1 if won else 0
 
             case "r":
-                points = play_rps(rng)
+                points , won = play_rps(rng)
                 total += points
-                wins_rps += 1 if points > 0 else 0
+                wins_rps += 1 if won else 0
 
             case "h":
-                points = play_hangman(rng)
+                points , won = play_hangman(rng)
                 total += points
-                wins_hangman += 1 if points > 0 else 0
+                wins_hangman += 1 if won else 0
 
             case "s":
                 print(

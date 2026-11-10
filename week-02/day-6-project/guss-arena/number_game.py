@@ -36,7 +36,7 @@ def number_points(attempts_used: int, max_attempts: int, bonus: int, won: bool,)
     return (attempts_left * 10) + bonus
 
 
-def play_number_game(rng: random.Random) -> int:
+def play_number_game(rng: random.Random) -> tuple[int, bool]:
     """Play the number guessing game and return the earned points."""
     level = ask_choice(
         "Choose difficulty (easy/normal/hard): ",
@@ -46,7 +46,7 @@ def play_number_game(rng: random.Random) -> int:
     settings = difficulty_settings(level)
 
     if settings is None:
-        return 0
+        return 0, False
 
     max_number, max_attempts, bonus = settings
     secret = rng.randint(1, max_number)
@@ -82,4 +82,4 @@ def play_number_game(rng: random.Random) -> int:
     )
 
     print(f"Your points: {points}")
-    return points
+    return points, won
