@@ -1,46 +1,37 @@
-def evens_squared(nums):
-    result = []
-    for i in range(len(nums)):
-        if nums[i] % 2 == 0:
-            result.append(nums[i] ** 2)
-    return result
+def evens_squared(nums: list[int]) -> list[int]:
+    """Return the squares of all even numbers."""
+    return [num ** 2 for num in nums if num % 2 == 0]
 
 
-def index_of_long_words(words, min_len):
-    result = []
-    for i in range(len(words)):
-        if len(words[i]) >= min_len:
-            result.append(i)
-    return result
+def index_of_long_words(words: list[str], min_len: int) -> list[int]:
+    """Return indexes of words with length at least min_len."""
+    return [
+        index
+        for index, word in enumerate(words)
+        if len(word) >= min_len
+    ]
 
 
-def pair_up(keys, values):
-    result = {}
-    for i in range(len(keys)):
-        result[keys[i]] = values[i]
-    return result
+def pair_up(keys: list, values: list) -> dict:
+    """Create a dictionary by pairing keys and values."""
+    return dict(zip(keys, values))
 
 
-def has_negative(nums):
-    for n in nums:
-        if n < 0:
-            return True
-    return False
+def has_negative(nums: list[int]) -> bool:
+    """Return True if at least one number is negative."""
+    return any(num < 0 for num in nums)
 
 
-def longest_word(words):
-    best = ""
-    for w in words:
-        if len(w) > len(best):
-            best = w
-    return best
+def longest_word(words: list[str]) -> str:
+    """Return the longest word, or an empty string if the list is empty."""
+    return max(words, key=len, default="")
 
 
-def char_positions(text):
+def char_positions(text: str) -> dict[str, list[int]]:
+    """Return the positions of each character in the text."""
     positions = {}
-    for i in range(len(text)):
-        ch = text[i]
-        if ch not in positions:
-            positions[ch] = []
-        positions[ch].append(i)
+
+    for index, char in enumerate(text):
+        positions.setdefault(char, []).append(index)
+
     return positions
