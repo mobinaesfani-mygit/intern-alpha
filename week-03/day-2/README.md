@@ -19,6 +19,7 @@ If each class has 10,000 students, comparing two classes with nested loops requi
 Using Set operations is much faster because checking and comparing elements in sets takes O(1) average time per lookup.
 
 |Method| Time Complexity|
+|---|---|
 |Nested Loops| O(n × m)|
 |Set Operations| O(n + m) average|
 
@@ -34,7 +35,7 @@ This shows why Set operations are a better choice for comparing large collection
 Run all tests from the "day-2" directory:
 
 ```bash
-.venv/bin/python -m pytest -v
+ uv run pytest 
 ```
 
 ## What Was Difficult
