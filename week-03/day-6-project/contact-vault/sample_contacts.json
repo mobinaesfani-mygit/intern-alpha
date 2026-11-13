@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Mina Rahimi",
+    "phone": "09121234567",
+    "email": "mina@example.com",
+    "city": "Isfahan",
+    "tags": [
+      "ielts",
+      "student"
+    ],
+    "favorite": false
+  },
+  {
+    "id": 2,
+    "name": "Ali Karimi",
+    "phone": "09351234567",
+    "email": "",
+    "city": "Tehran",
+    "tags": [
+      "friend",
+      "work"
+    ],
+    "favorite": true
+  }
+]
