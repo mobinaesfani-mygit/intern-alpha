@@ -63,7 +63,6 @@ def multiply(
     if a and len(a[0]) != len(b):
         raise ValueError("Shape mismatch")
 
-    columns = zip(*b)
 
     return [
         [
