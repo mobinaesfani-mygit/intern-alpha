@@ -63,11 +63,11 @@ def multiply(
     if a and len(a[0]) != len(b):
         raise ValueError("Shape mismatch")
 
-
+    b_col = list(zip(*b))
     return [
         [
             sum(x * y for x, y in zip(row, col))
-            for col in zip(*b)
+            for col in b_col
         ]
         for row in a
     ]
