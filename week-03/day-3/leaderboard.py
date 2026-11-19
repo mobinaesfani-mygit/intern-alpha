@@ -18,15 +18,16 @@ def averages(records: list[dict]) -> dict[str, float]:
         for record in records
     }
 
-
-def ranking(records: list[dict]) -> list[tuple[int, str, float]]:
-    """Return students ranked by average score and name."""
-    avg = averages(records)
-
-    ordered = sorted(
-        records,
+def sort_records(items, avg):
+    return sorted(
+        items,
         key=lambda record: (-avg[record["name"]], record["name"])
     )
+def ranking(items: list[dict]) -> list[tuple[int, str, float]]:
+    """Return students ranked by average score and name."""
+    avg = averages(items)
+
+    ordered = sort_records(items, avg)
 
     return [
         (rank, record["name"], avg[record["name"]])
@@ -34,15 +35,12 @@ def ranking(records: list[dict]) -> list[tuple[int, str, float]]:
     ]
 
 
-def track_champions(records: list[dict]) -> dict[str, str]:
+def track_champions(items: list[dict]) -> dict[str, str]:
     """Return the best student name for each track."""
-    avg = averages(records)
+    avg = averages(items)
 
-    ordered = sorted(
-        records,
-        key=lambda record: (-avg[record["name"]], record["name"])
-    )
-
+    ordered = sort_records(items, avg)
+    
     champions = {}
 
     for record in ordered:
