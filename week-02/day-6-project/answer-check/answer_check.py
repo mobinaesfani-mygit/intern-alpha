@@ -13,4 +13,18 @@ def normalize_digits(text: str) -> str:
         else:
             result += ch
     return result
- 
+
+def normalize_letters(text: str) -> str:
+    """Arabic letter forms to Persian"""
+    text = text.replace("\u064a", "\u06cc").replace("\u0649", "\u06cc")  
+    text = text.replace("\u0643", "\u06a9")  
+    text = text.replace("\u0629", "\u0647")  
+    text = text.replace("\u0623", "\u0627").replace("\u0625", "\u0627")  
+
+    result = ""
+    for ch in text:
+        if ch not in REMOVE:
+            result += ch
+    return result
+
+
