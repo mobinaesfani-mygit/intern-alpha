@@ -29,3 +29,14 @@ def due_today(cards: list[dict], today: int) -> list[str]:
     ordered = sorted(due, key=due_key)
     return [c["id"] for c in ordered]
 
+
+def stats(cards: list[dict]) -> dict[int, int]:
+    """How many cards are in each box, for boxes 1 to 5 (zeros included)."""
+    counts = {box: 0 for box in INTERVALS}
+
+    for c in cards:
+        counts[c["box"]] += 1
+        
+    return counts
+
+
