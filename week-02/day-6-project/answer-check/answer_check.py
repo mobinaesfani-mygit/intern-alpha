@@ -39,3 +39,32 @@ def normalize(text: str) -> str:
     text = squeeze_spaces(text)
     return text.lower()
 
+def to_number(text: str) -> float | None:
+    """Read a typed number; return a float, or None if it is not valid."""
+    text = normalize(text)
+    text = text.replace("\u066b", ".")  
+    text = text.replace("\u066c", "").replace(",", "")  
+
+    rest = text
+    if text != "" and text[0] == "-":
+        rest = text[1:]
+
+    digits = 0
+    dots = 0
+    for ch in rest:
+        if ch in "0123456789":
+            digits += 1
+        elif ch == ".":
+            dots += 1
+        else:
+            return None
+
+    if digits == 0 or dots > 1:
+        return None
+    return float(text)
+
+
+def check_number(given: str, expected: float, tolerance: float = 0.0) -> bool:
+    """True if the typed number is within tolerance of expected."""
+    n = to_number(given)
+    return n is not None and abs(n - expected) <= tolerance
