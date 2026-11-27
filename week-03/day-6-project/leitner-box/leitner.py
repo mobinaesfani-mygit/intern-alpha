@@ -17,3 +17,15 @@ def review(card: dict, correct: bool, today: int) -> dict:
 
     new["due"] = today + INTERVALS[new["box"]]
     return new
+
+def due_key(card: dict) -> tuple:
+    """Sort key for due_today"""
+    return (card["due"], card["box"], card["id"])
+
+
+def due_today(cards: list[dict], today: int) -> list[str]:
+    """ids of cards due today or earlier, sorted by due_key ."""
+    due = [c for c in cards if c["due"] <= today]
+    ordered = sorted(due, key=due_key)
+    return [c["id"] for c in ordered]
+
