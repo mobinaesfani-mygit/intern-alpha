@@ -27,4 +27,9 @@ def normalize_letters(text: str) -> str:
             result += ch
     return result
 
+def squeeze_spaces(text: str) -> str:
+    """Half-spaces become one spaces."""
+    text = text.replace("\u200c", " ")
+    return " ".join(text.split())
+
 
