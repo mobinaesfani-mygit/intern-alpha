@@ -36,7 +36,22 @@ def stats(cards: list[dict]) -> dict[int, int]:
 
     for c in cards:
         counts[c["box"]] += 1
-        
+
     return counts
+
+
+def hard_first(card: dict) -> tuple:
+    """Sort key for plan."""
+    return (card["box"], card["id"])
+
+
+def plan(cards: list[dict], today: int, limit: int) -> list[str]:
+    """At most `limit` due ids for today's session, hardest (lowest box) first."""
+    if limit <= 0:
+        return []
+
+    due = [c for c in cards if c["due"] <= today]
+    ordered = sorted(due, key=hard_first)
+    return [c["id"] for c in ordered][:limit]
 
 
