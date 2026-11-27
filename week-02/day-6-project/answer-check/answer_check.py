@@ -32,4 +32,10 @@ def squeeze_spaces(text: str) -> str:
     text = text.replace("\u200c", " ")
     return " ".join(text.split())
 
+def normalize(text: str) -> str:
+    """One standard form: digits, letters, spaces, with lower case."""
+    text = normalize_digits(text)
+    text = normalize_letters(text)
+    text = squeeze_spaces(text)
+    return text.lower()
 
