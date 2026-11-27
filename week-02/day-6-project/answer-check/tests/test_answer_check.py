@@ -1,4 +1,4 @@
-from answer_check import(normalize_digits,normalize_letters,squeeze_spaces,normalize)
+from answer_check import(normalize_digits,normalize_letters,squeeze_spaces,normalize,to_number,check_number)
 
 def test_normalize_digits():
     """Asserts that pass on a correct normalize digits and fail on a broken one."""
@@ -22,9 +22,28 @@ def test_squeeze_spaces():
     assert squeeze_spaces("Hi\tMobina") == "Hi Mobina"
 
 def test_normalize():
+    """Asserts that pass on a correct normalize and fail on a broken one."""
     assert normalize("") == ""
     assert normalize("MOBINA") == "mobina"
     assert normalize("علي كتاب ") == "علی کتاب"
     assert normalize("Mobina١٢٣") == "mobina123"
+
+def test_to_number():
+    assert to_number("١٣") == 13.0
+    assert to_number("-١٣") == -13.0 
+    assert to_number("") is None
+    assert to_number(".") is None
+    assert to_number("-") is None
+    assert to_number("1.2.3") is None
+    assert to_number("--12") is None
+    
+
+
+def test_check_number():
+    """Asserts that pass on a correct check_number and fail on a broken one."""
+    assert check_number("۱۲", 12.0)
+    assert not check_number("abc", 12.0)
+    assert check_number("3.14", 3.14) 
+    assert not check_number("12.0", 12.3, 0.3) 
 
 print("All tests passed!")    
