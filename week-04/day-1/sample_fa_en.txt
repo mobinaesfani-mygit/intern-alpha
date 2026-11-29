@@ -1,0 +1,17 @@
+I started learning Python a few months ago.
+At first, writing code was a little confusing.
+But practice makes things easier.
+
+I like solving small problems.
+Sometimes I make mistakes, but I try to fix them.
+Learning new things takes time.
+
+امروز روی یک پروژه جدید کار کردم.
+این پروژه برای تمرین پایتون است.
+
+I also enjoy working with text files.
+Reading files line by line is useful.
+It helps me understand how data works.
+
+کم کم دارم بهتر کدنویسی می‌کنم.
+هنوز چیزهای زیادی برای یاد گرفتن دارم.
