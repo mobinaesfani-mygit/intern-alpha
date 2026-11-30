@@ -1,0 +1,9 @@
+{
+    "total": 450000,
+    "by_category": {
+        "Food": 250000,
+        "transport": 80000,
+        "food": 120000
+    },
+    "longest_note": "ناهار با تیم"
+}
