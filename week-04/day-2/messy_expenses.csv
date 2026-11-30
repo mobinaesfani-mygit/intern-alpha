@@ -1,0 +1,20 @@
+date,category,amount,note
+2026-11-01,food,250,groceries
+2026-11-02,transport,80,bus ticket
+2026-11-03,shopping,450,clothes
+2026-11-04,health,120,medicine
+2026-11-05,food,abc,lunch
+2026-11-06,bills,900,electricity
+2026-11-07,gifts,300,birthday gift
+2026-11-08,education,150,book
+2026-13-01,food,200,dinner
+2026-11-10,transport,60,taxi
+2026-11-11,housing,5000,rent
+2026-11-12,food
+2026-11-13,entertainment,350,movie
+2026-11-14,health,180,checkup
+2026-11-15,shopping,700,shoes
+2026-11-16,bills,-200,internet
+2026-11-17,food,220,breakfast
+2026-11-18,education,400,course
+2026-11-19,transport,100,train
