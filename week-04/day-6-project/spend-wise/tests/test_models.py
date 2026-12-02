@@ -26,7 +26,12 @@ from spend_wise.models import parse_date
         ),
         ("yesterday",
             date(2026, 12, 1),
-            date(2026, 11, 30),),
+            date(2026, 11, 30),
+        ),
+        ("۲۰۲۶-۱۰-۱۶",
+            date(2026, 12, 1),
+            date(2026, 10, 16),
+        ),
     ],
 )
 def test_parse_date(text, today, expected):
