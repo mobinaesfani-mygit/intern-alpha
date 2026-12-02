@@ -36,3 +36,21 @@ from spend_wise.models import parse_date
 )
 def test_parse_date(text, today, expected):
     assert parse_date(text, today) == expected
+
+
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["2026-02-30",
+    "1899-10-16",
+    "2026-13-01",
+    "not-a-date",
+    "",
+    "2026-10",],
+)
+def test_parse_invalid_date(text):
+    from spend_wise.errors import InvalidDateError
+
+    with pytest.raises(InvalidDateError):
+        parse_date(text)
