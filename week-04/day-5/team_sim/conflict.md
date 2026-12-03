@@ -17,14 +17,14 @@
 
 ## second conflict:
 
-<<<<<<< HEAD
+<<<<<< HEAD
 def price_with_tax(price, discount=0, rate=0.09):
     return (price - discount) * (1 + rate)
 =======
 def price_with_tax(price):
     """Return the price after applying a 9% tax."""
     return price * 1.09
->>>>>>> docs/pricing
+>>>>>> docs/pricing
 
 
 
