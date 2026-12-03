@@ -1,4 +1,7 @@
 # INTERN.EXE · ALPHA Track
+[![Built at Pejvak Hooshmand](https://img.shields.io/badge/Built%20at-Pejvak%20Hooshmand-19CDBD)](https://pejvakai.com/internship.html)
+
+[![CI](https://github.com/mobinaesfani-mygit/intern-alpha/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mobinaesfani-mygit/intern-alpha/actions/workflows/ci.yml)
 
 > Agentic AI Foundations — 16 weeks, from zero to shipping LLM agents.
 
@@ -12,10 +15,10 @@
 
 | Week | Topic | Status |
 |---|---|---|
-| 01 | Computer, Terminal, Linux, Git | in progress |
-| 02 | Control Flow & Functions | todo |
-| 03 | TBD | todo |
-| 04 | TBD | todo |
+| 01 | Computer, Terminal, Linux, Git | end |
+| 02 | Control Flow & Functions | end |
+| 03 | Algoritm & Datatype | end |
+| 04 | Tests & CI | end |
 | 05 | TBD | todo |
 | 06 | TBD | todo |
 | 07 | TBD | todo |
@@ -43,12 +46,4 @@ cd week-01/day-3
 uv run python card.py
 
 ```
-## Weekly READMEs
 
-> week 01
-
-- [Day1](week-01/day-1/README.md)
-
-- [Day2](week-01/day-2/README.md)
-
-- [Day3](week-01/day-3/README.md)
