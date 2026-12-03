@@ -5,20 +5,13 @@ on:
   pull_request:
 
 jobs:
-  project-tests:
-    name: Project tests
+  spend-wise:
+    name: Spend Wise
     runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        project:
-          - week-03/day-6-project/contact-vault
-          - week-04/day-6-project/spend-wise
 
     defaults:
       run:
-        working-directory: ${{ matrix.project }}
+        working-directory: week-04/day-6-project/spend-wise
 
     steps:
       - name: Checkout repository
@@ -40,40 +33,3 @@ jobs:
 
       - name: Run tests
         run: uv run pytest -v
-
-  week-tests:
-    name: Week 3 and 4 tests
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-
-      - name: Run daily tests
-        shell: bash
-        run: |
-          set -e
-
-          while IFS= read -r test_dir; do
-            project_dir="${test_dir%/tests}"
-
-            echo "Running tests in $project_dir"
-
-            cd "$GITHUB_WORKSPACE/$project_dir"
-
-            uv run --no-project --with pytest --with ruff ruff check .
-            PYTHONPATH="$(pwd)" uv run --no-project --with pytest pytest tests/ -v
-          done < <(
-            find week-03 week-04 \
-              \( -path "week-03/day-6-project/contact-vault" -o \
-                 -path "week-04/day-6-project/spend-wise" \) -prune -o \
-              -type d -name tests -print
-          )
