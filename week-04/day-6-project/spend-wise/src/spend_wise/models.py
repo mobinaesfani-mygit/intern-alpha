@@ -2,7 +2,6 @@ from datetime import date, timedelta
 
 from spend_wise.errors import InvalidDateError
 
-
 FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
 
 
