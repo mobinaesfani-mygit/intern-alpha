@@ -1,2 +1,2 @@
-def price_with_tax(price):
-    return price * 1.09
+def price_with_tax(price, discount=0):
+    return (price - discount) * 1.09
