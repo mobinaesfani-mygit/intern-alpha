@@ -57,4 +57,6 @@ def monthly_report(expenses, budget, year, month):
         "shares": shares,
         "budgets": budgets,
         "top": top,
+        "year": year,
+        "month": month,
     }
