@@ -1,8 +1,8 @@
-# INTERN.EXE · ALPHA Track
+
 [![Built at Pejvak Hooshmand](https://img.shields.io/badge/Built%20at-Pejvak%20Hooshmand-19CDBD)](https://pejvakai.com/internship.html)
 
 [![CI](https://github.com/mobinaesfani-mygit/intern-alpha/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mobinaesfani-mygit/intern-alpha/actions/workflows/ci.yml)
-
+# INTERN.EXE · ALPHA Track
 > Agentic AI Foundations — 16 weeks, from zero to shipping LLM agents.
 
 ## About me
