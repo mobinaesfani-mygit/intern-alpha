@@ -7,11 +7,7 @@ def data_dir(env=None):
         env = os.environ
 
     home = env.get("SPENDWISE_HOME")
-    path = (
-        Path(home).expanduser()
-        if home
-        else Path.home() / ".spend-wise"
-    )
+    path = Path(home).expanduser() if home else Path.home() / ".spend-wise"
 
     path.mkdir(parents=True, exist_ok=True)
     return path

@@ -66,9 +66,7 @@ def test_save_json_creates_directory(tmp_path):
 
     save_json(path, {"amount": 100})
 
-    assert json.loads(path.read_text(encoding="utf-8")) == {
-        "amount": 100
-    }
+    assert json.loads(path.read_text(encoding="utf-8")) == {"amount": 100}
 
 
 def test_save_json_preserves_unicode(tmp_path):

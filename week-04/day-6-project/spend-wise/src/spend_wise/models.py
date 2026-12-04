@@ -14,9 +14,13 @@ CATEGORIES = {
     "fun",
     "bills",
     "health",
-    "other",}
+    "other",
+}
 
-FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹","0123456789",)
+FA = str.maketrans(
+    "۰۱۲۳۴۵۶۷۸۹",
+    "0123456789",
+)
 
 
 def parse_amount(amount):
@@ -86,9 +90,7 @@ def make_expense(expense_id, amount, category, day=None, note=""):
     clean_category = category.strip().lower()
 
     if clean_category not in CATEGORIES:
-        raise UnknownCategoryError(
-            f"unknown category: {category!r}"
-        )
+        raise UnknownCategoryError(f"unknown category: {category!r}")
 
     clean_amount = parse_amount(amount)
 

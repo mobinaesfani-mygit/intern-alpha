@@ -4,12 +4,14 @@ import argparse
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="spend-wise",
-        description="A personal expense tracker",)
+        description="A personal expense tracker",
+    )
 
     parser.add_argument(
         "--version",
         action="version",
-        version="spend-wise 0.1.0",)
+        version="spend-wise 0.1.0",
+    )
 
     parser.parse_args(argv)
     return 0

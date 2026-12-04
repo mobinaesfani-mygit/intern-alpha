@@ -3,9 +3,27 @@ from spend_wise.reports import monthly_report
 
 def test_monthly_report_total():
     expenses = [
-        {"id": 1, "amount": 100000, "category": "food", "date": "2026-10-01", "note": ""},
-        {"id": 2, "amount": 200000, "category": "rent", "date": "2026-10-05", "note": ""},
-        {"id": 3, "amount": 50000, "category": "food", "date": "2026-11-01", "note": ""},
+        {
+            "id": 1,
+            "amount": 100000,
+            "category": "food",
+            "date": "2026-10-01",
+            "note": "",
+        },
+        {
+            "id": 2,
+            "amount": 200000,
+            "category": "rent",
+            "date": "2026-10-05",
+            "note": "",
+        },
+        {
+            "id": 3,
+            "amount": 50000,
+            "category": "food",
+            "date": "2026-11-01",
+            "note": "",
+        },
     ]
 
     report = monthly_report(expenses, {}, 2026, 10)
@@ -21,9 +39,27 @@ def test_monthly_report_total_without_expenses():
 
 def test_monthly_report_days():
     expenses = [
-        {"id": 1, "amount": 100000, "category": "food", "date": "2026-10-01", "note": ""},
-        {"id": 2, "amount": 200000, "category": "rent", "date": "2026-10-05", "note": ""},
-        {"id": 3, "amount": 50000, "category": "food", "date": "2026-11-01", "note": ""},
+        {
+            "id": 1,
+            "amount": 100000,
+            "category": "food",
+            "date": "2026-10-01",
+            "note": "",
+        },
+        {
+            "id": 2,
+            "amount": 200000,
+            "category": "rent",
+            "date": "2026-10-05",
+            "note": "",
+        },
+        {
+            "id": 3,
+            "amount": 50000,
+            "category": "food",
+            "date": "2026-11-01",
+            "note": "",
+        },
     ]
 
     report = monthly_report(expenses, {}, 2026, 10)
@@ -33,8 +69,20 @@ def test_monthly_report_days():
 
 def test_monthly_report_days_same_date():
     expenses = [
-        {"id": 1, "amount": 100000, "category": "food", "date": "2026-10-01", "note": ""},
-        {"id": 2, "amount": 200000, "category": "rent", "date": "2026-10-01", "note": ""},
+        {
+            "id": 1,
+            "amount": 100000,
+            "category": "food",
+            "date": "2026-10-01",
+            "note": "",
+        },
+        {
+            "id": 2,
+            "amount": 200000,
+            "category": "rent",
+            "date": "2026-10-01",
+            "note": "",
+        },
     ]
 
     report = monthly_report(expenses, {}, 2026, 10)
@@ -44,9 +92,27 @@ def test_monthly_report_days_same_date():
 
 def test_monthly_report_statistics():
     expenses = [
-        {"id": 1, "amount": 100000, "category": "food", "date": "2026-10-01", "note": ""},
-        {"id": 2, "amount": 200000, "category": "food", "date": "2026-10-01", "note": ""},
-        {"id": 3, "amount": 300000, "category": "rent", "date": "2026-10-05", "note": ""},
+        {
+            "id": 1,
+            "amount": 100000,
+            "category": "food",
+            "date": "2026-10-01",
+            "note": "",
+        },
+        {
+            "id": 2,
+            "amount": 200000,
+            "category": "food",
+            "date": "2026-10-01",
+            "note": "",
+        },
+        {
+            "id": 3,
+            "amount": 300000,
+            "category": "rent",
+            "date": "2026-10-05",
+            "note": "",
+        },
     ]
 
     report = monthly_report(expenses, {}, 2026, 10)
@@ -72,8 +138,20 @@ def test_monthly_report_statistics_without_expenses():
 
 def test_monthly_report_budgets():
     expenses = [
-        {"id": 1, "amount": 150000, "category": "food", "date": "2026-10-01", "note": ""},
-        {"id": 2, "amount": 200000, "category": "fun", "date": "2026-10-02", "note": ""},
+        {
+            "id": 1,
+            "amount": 150000,
+            "category": "food",
+            "date": "2026-10-01",
+            "note": "",
+        },
+        {
+            "id": 2,
+            "amount": 200000,
+            "category": "fun",
+            "date": "2026-10-02",
+            "note": "",
+        },
     ]
 
     budget = {
@@ -103,11 +181,41 @@ def test_monthly_report_budgets():
 
 def test_monthly_report_top_three():
     expenses = [
-        {"id": 1, "amount": 100000, "category": "food", "date": "2026-10-01", "note": ""},
-        {"id": 2, "amount": 800000, "category": "rent", "date": "2026-10-02", "note": ""},
-        {"id": 3, "amount": 500000, "category": "fun", "date": "2026-10-03", "note": ""},
-        {"id": 4, "amount": 300000, "category": "food", "date": "2026-10-04", "note": ""},
-        {"id": 5, "amount": 50000, "category": "transport", "date": "2026-11-01", "note": ""},
+        {
+            "id": 1,
+            "amount": 100000,
+            "category": "food",
+            "date": "2026-10-01",
+            "note": "",
+        },
+        {
+            "id": 2,
+            "amount": 800000,
+            "category": "rent",
+            "date": "2026-10-02",
+            "note": "",
+        },
+        {
+            "id": 3,
+            "amount": 500000,
+            "category": "fun",
+            "date": "2026-10-03",
+            "note": "",
+        },
+        {
+            "id": 4,
+            "amount": 300000,
+            "category": "food",
+            "date": "2026-10-04",
+            "note": "",
+        },
+        {
+            "id": 5,
+            "amount": 50000,
+            "category": "transport",
+            "date": "2026-11-01",
+            "note": "",
+        },
     ]
 
     report = monthly_report(expenses, {}, 2026, 10)
@@ -124,8 +232,20 @@ def test_monthly_report_year_and_month():
 
 def test_monthly_report_ignores_other_months():
     expenses = [
-        {"id": 1, "amount": 100000, "category": "food", "date": "2026-10-01", "note": ""},
-        {"id": 2, "amount": 200000, "category": "rent", "date": "2026-11-01", "note": ""},
+        {
+            "id": 1,
+            "amount": 100000,
+            "category": "food",
+            "date": "2026-10-01",
+            "note": "",
+        },
+        {
+            "id": 2,
+            "amount": 200000,
+            "category": "rent",
+            "date": "2026-11-01",
+            "note": "",
+        },
     ]
 
     report = monthly_report(expenses, {}, 2026, 10)
