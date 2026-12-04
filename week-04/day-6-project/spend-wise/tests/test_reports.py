@@ -68,3 +68,48 @@ def test_monthly_report_statistics_without_expenses():
     assert report["daily_average"] == 0
     assert report["by_category"] == {}
     assert report["shares"] == {}
+
+
+def test_monthly_report_budgets():
+    expenses = [
+        {"id": 1, "amount": 150000, "category": "food", "date": "2026-10-01", "note": ""},
+        {"id": 2, "amount": 200000, "category": "fun", "date": "2026-10-02", "note": ""},
+    ]
+
+    budget = {
+        "food": 100000,
+        "fun": 300000,
+    }
+
+    report = monthly_report(expenses, budget, 2026, 10)
+
+    assert report["budgets"] == {
+        "food": {
+            "spent": 150000,
+            "limit": 100000,
+            "over": True,
+            "remaining": -50000,
+            "percentage": 150.0,
+        },
+        "fun": {
+            "spent": 200000,
+            "limit": 300000,
+            "over": False,
+            "remaining": 100000,
+            "percentage": 66.7,
+        },
+    }
+
+
+def test_monthly_report_top_three():
+    expenses = [
+        {"id": 1, "amount": 100000, "category": "food", "date": "2026-10-01", "note": ""},
+        {"id": 2, "amount": 800000, "category": "rent", "date": "2026-10-02", "note": ""},
+        {"id": 3, "amount": 500000, "category": "fun", "date": "2026-10-03", "note": ""},
+        {"id": 4, "amount": 300000, "category": "food", "date": "2026-10-04", "note": ""},
+        {"id": 5, "amount": 50000, "category": "transport", "date": "2026-11-01", "note": ""},
+    ]
+
+    report = monthly_report(expenses, {}, 2026, 10)
+
+    assert [expense["id"] for expense in report["top"]] == [2, 3, 4]
