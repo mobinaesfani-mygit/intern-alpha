@@ -113,3 +113,22 @@ def test_monthly_report_top_three():
     report = monthly_report(expenses, {}, 2026, 10)
 
     assert [expense["id"] for expense in report["top"]] == [2, 3, 4]
+
+
+def test_monthly_report_year_and_month():
+    report = monthly_report([], {}, 2026, 10)
+
+    assert report["year"] == 2026
+    assert report["month"] == 10
+
+
+def test_monthly_report_ignores_other_months():
+    expenses = [
+        {"id": 1, "amount": 100000, "category": "food", "date": "2026-10-01", "note": ""},
+        {"id": 2, "amount": 200000, "category": "rent", "date": "2026-11-01", "note": ""},
+    ]
+
+    report = monthly_report(expenses, {}, 2026, 10)
+
+    assert report["total"] == 100000
+    assert report["top"] == [expenses[0]]
