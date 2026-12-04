@@ -8,7 +8,9 @@ def monthly_report(expenses, budget, year, month):
     ]
 
     total = sum(expense["amount"] for expense in rows)
+    days = len({expense["date"] for expense in rows})
 
     return {
         "total": total,
+        "days": days,
     }
