@@ -15,10 +15,10 @@
 
 | Week | Topic | Status |
 |---|---|---|
-| 01 | Computer, Terminal, Linux, Git | end |
-| 02 | Control Flow & Functions | end |
-| 03 | Algoritm & Datatype | end |
-| 04 | Tests & CI | end |
+| 01 | Computer, Terminal, Linux, Git | done |
+| 02 | Control Flow & Functions | done |
+| 03 | Algoritm & Datatype | done |
+| 04 | Tests & CI | done |
 | 05 | TBD | todo |
 | 06 | TBD | todo |
 | 07 | TBD | todo |
@@ -47,3 +47,9 @@ uv run python card.py
 
 ```
 
+## projects
+
+[project-01](./week-01/day-6-project)
+[project-02](./week-02/day-6-project)
+[project-03](./week-03/day-6-project)
+[project-04](./week-04/day-6-project)
