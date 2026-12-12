@@ -16,5 +16,17 @@
         "title": "JSON file error",
         "description": "The application cannot read the JSON file.",
         "status": "Open"
+    },
+    {
+        "id": 4,
+        "title": "Test ticket",
+        "description": "This is a test",
+        "status": "Open"
+    },
+    {
+        "id": 5,
+        "title": "cannot connect to server",
+        "description": "the server connection fails.",
+        "status": "Open"
     }
 ]
