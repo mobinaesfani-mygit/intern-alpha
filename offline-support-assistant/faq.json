@@ -1,0 +1,137 @@
+[
+    {
+        "id": 1,
+        "question": "What is a Git commit?",
+        "answer": "A commit records a snapshot of staged changes in a repository.",
+        "keywords": [
+            "git",
+            "commit",
+            "snapshot",
+            "repository"
+        ]
+    },
+    {
+        "id": 2,
+        "question": "What is a Git branch?",
+        "answer": "A branch is an independent line of development in a repository.",
+        "keywords": [
+            "git",
+            "branch",
+            "development"
+        ]
+    },
+    {
+        "id": 3,
+        "question": "What does git push do?",
+        "answer": "Git push uploads local commits to a remote repository.",
+        "keywords": [
+            "git",
+            "push",
+            "remote",
+            "upload"
+        ]
+    },
+    {
+        "id": 4,
+        "question": "What is the difference between git pull and git fetch?",
+        "answer": "Git fetch downloads remote changes, while git pull downloads and integrates them into the current branch.",
+        "keywords": [
+            "git",
+            "pull",
+            "fetch",
+            "remote",
+            "changes"
+        ]
+    },
+    {
+        "id": 5,
+        "question": "What is a Python function?",
+        "answer": "A function is a reusable block of code that performs a specific task.",
+        "keywords": [
+            "python",
+            "function",
+            "def",
+            "reusable"
+        ]
+    },
+    {
+        "id": 6,
+        "question": "What is a Python dictionary?",
+        "answer": "A dictionary stores data as key-value pairs.",
+        "keywords": [
+            "python",
+            "dictionary",
+            "dict",
+            "key",
+            "value"
+        ]
+    },
+    {
+        "id": 7,
+        "question": "What is the difference between a list and a tuple?",
+        "answer": "A list is mutable, while a tuple is immutable.",
+        "keywords": [
+            "python",
+            "list",
+            "tuple",
+            "mutable",
+            "immutable"
+        ]
+    },
+    {
+        "id": 8,
+        "question": "What is exception handling in Python?",
+        "answer": "Exception handling manages runtime errors using try and except blocks.",
+        "keywords": [
+            "python",
+            "exception",
+            "error",
+            "try",
+            "except"
+        ]
+    },
+    {
+        "id": 9,
+        "question": "What does JSON stand for?",
+        "answer": "JSON stands for JavaScript Object Notation. It is a text format for storing and exchanging data.",
+        "keywords": [
+            "json",
+            "data",
+            "format",
+            "storage"
+        ]
+    },
+    {
+        "id": 10,
+        "question": "What does the Linux pwd command do?",
+        "answer": "The pwd command displays the current working directory.",
+        "keywords": [
+            "linux",
+            "pwd",
+            "directory",
+            "path"
+        ]
+    },
+    {
+        "id": 11,
+        "question": "What does the Linux cd command do?",
+        "answer": "The cd command changes the current working directory.",
+        "keywords": [
+            "linux",
+            "cd",
+            "directory",
+            "change"
+        ]
+    },
+    {
+        "id": 12,
+        "question": "What does the Linux ls command do?",
+        "answer": "The ls command lists files and directories.",
+        "keywords": [
+            "linux",
+            "ls",
+            "files",
+            "directories"
+        ]
+    }
+]
