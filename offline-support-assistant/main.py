@@ -3,7 +3,6 @@ from pathlib import Path
 
 
 BASE_DIR = Path(__file__).resolve().parent
-
 FAQ_FILE = BASE_DIR / "faq.json"
 TICKETS_FILE = BASE_DIR / "tickets.json"
 
@@ -81,10 +80,49 @@ def search_faq(query):
     return results
 
 
+def create_ticket(title, description):
+    """Create and save a new support ticket."""
+    title = title.strip()
+    description = description.strip()
+
+    if not title or not description:
+        return None
+
+    tickets = load_tickets()
+
+    if tickets:
+        new_id = max(ticket["id"] for ticket in tickets) + 1
+    else:
+        new_id = 1
+
+    ticket = {
+        "id": new_id,
+        "title": title,
+        "description": description,
+        "status": "Open",
+    }
+
+    tickets.append(ticket)
+    save_tickets(tickets)
+
+    return ticket
+
+
+def get_ticket(ticket_id):
+    """Find a ticket by its ID."""
+    tickets = load_tickets()
+
+    for ticket in tickets:
+        if ticket["id"] == ticket_id:
+            return ticket
+
+    return None
+
+
 def main():
     try:
-        faq_data = load_faq()
-        tickets = load_tickets()
+        load_faq()
+        load_tickets()
     except (OSError, ValueError) as error:
         print(f"Error: {error}")
         return
