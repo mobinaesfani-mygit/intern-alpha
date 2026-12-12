@@ -119,17 +119,6 @@ def get_ticket(ticket_id):
     return None
 
 
-def main():
-    try:
-        load_faq()
-        load_tickets()
-    except (OSError, ValueError) as error:
-        print(f"Error: {error}")
-        return
-
-    print("Welcome to Support Assistant.")
-    show_commands()
-
 def handle_command(command):
     """Identify and process the user's command."""
     command = command.strip()
@@ -160,7 +149,30 @@ def handle_command(command):
         show_commands()
 
     elif action == "report":
-        print("Report command selected.")
+        print("Please enter the ticket details.")
+
+        while True:
+            title = input("Title: ").strip()
+
+            if title:
+                break
+
+            print("Title cannot be empty.")
+
+        while True:
+            description = input("Description: ").strip()
+
+            if description:
+                break
+
+            print("Description cannot be empty.")
+
+        ticket = create_ticket(title, description)
+
+        if ticket:
+            print(
+                f"Ticket created successfully. ID: {ticket['id']}"
+            )
 
     elif action == "status":
         if len(parts) < 2:
@@ -189,6 +201,32 @@ def handle_command(command):
     else:
         print("Unknown command.")
         show_commands()
+
+
+def main():
+    try:
+        load_faq()
+        load_tickets()
+    except (OSError, ValueError) as error:
+        print(f"Error: {error}")
+        return
+
+    print("Welcome to Support Assistant!")
+    show_commands()
+
+    while True:
+        try:
+            command = input("\nEnter a command: ").strip()
+
+            if command.lower() == "exit":
+                print("Goodbye!")
+                break
+
+            handle_command(command)
+
+        except (OSError, ValueError) as error:
+            print(f"Error: {error}")
+
 
 if __name__ == "__main__":
     main()
