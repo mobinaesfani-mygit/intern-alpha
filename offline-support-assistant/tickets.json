@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "title": "Cannot run Python script",
+        "description": "The Python script does not start from the terminal.",
+        "status": "Open"
+    },
+    {
+        "id": 2,
+        "title": "Git push failed",
+        "description": "I cannot push my local commits to GitHub.",
+        "status": "Open"
+    },
+    {
+        "id": 3,
+        "title": "JSON file error",
+        "description": "The application cannot read the JSON file.",
+        "status": "Open"
+    }
+]
