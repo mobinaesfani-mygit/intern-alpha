@@ -65,6 +65,22 @@ def save_tickets(tickets):
         json.dump(tickets, file, ensure_ascii=False, indent=4)
 
 
+def search_faq(query):
+    """Search FAQ questions and keywords."""
+    query = query.strip().lower()
+    results = []
+
+    for item in load_faq():
+        question = item["question"].lower()
+        keywords = [word.lower() for word in item["keywords"]]
+
+        if query in question or any(query in word for word in keywords):
+            results.append(item)
+
+    results.sort(key=lambda item: item["id"])
+    return results
+
+
 def main():
     try:
         faq_data = load_faq()
