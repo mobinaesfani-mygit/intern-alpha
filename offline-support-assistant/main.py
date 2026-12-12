@@ -130,6 +130,65 @@ def main():
     print("Welcome to Support Assistant.")
     show_commands()
 
+def handle_command(command):
+    """Identify and process the user's command."""
+    command = command.strip()
+
+    if not command:
+        show_commands()
+        return
+
+    parts = command.split(maxsplit=1)
+    action = parts[0].lower()
+
+    if action == "help":
+        if len(parts) < 2 or not parts[1].strip():
+            print("Usage: help <search text>")
+            return
+
+        results = search_faq(parts[1])
+
+        if not results:
+            print("No related answer found. Use 'report' to submit an issue.")
+            return
+
+        for item in results:
+            print(f"\nQ: {item['question']}")
+            print(f"A: {item['answer']}")
+
+    elif action == "commands":
+        show_commands()
+
+    elif action == "report":
+        print("Report command selected.")
+
+    elif action == "status":
+        if len(parts) < 2:
+            print("Please provide a ticket ID.")
+            return
+
+        try:
+            ticket_id = int(parts[1])
+        except ValueError:
+            print("Ticket ID must be a number.")
+            return
+
+        ticket = get_ticket(ticket_id)
+
+        if ticket is None:
+            print("Ticket not found.")
+            return
+
+        print(f"Title: {ticket['title']}")
+        print(f"Description: {ticket['description']}")
+        print(f"Status: {ticket['status']}")
+
+    elif action == "exit":
+        print("Goodbye!")
+
+    else:
+        print("Unknown command.")
+        show_commands()
 
 if __name__ == "__main__":
     main()
