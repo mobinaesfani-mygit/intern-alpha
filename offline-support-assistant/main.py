@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent
 FAQ_FILE = BASE_DIR / "faq.json"
 TICKETS_FILE = BASE_DIR / "tickets.json"
@@ -37,7 +36,7 @@ def load_faq():
         raise ValueError("faq.json contains invalid JSON.") from error
 
     if not isinstance(data, list):
-        raise ValueError("faq.json must contain a JSON array.")
+        raise TypeError("faq.json must contain a JSON array.")
 
     return data
 
@@ -53,7 +52,7 @@ def load_tickets():
         raise ValueError("tickets.json contains invalid JSON.") from error
 
     if not isinstance(data, list):
-        raise ValueError("tickets.json must contain a JSON array.")
+        raise TypeError("tickets.json must contain a JSON array.")
 
     return data
 
@@ -170,9 +169,7 @@ def handle_command(command):
         ticket = create_ticket(title, description)
 
         if ticket:
-            print(
-                f"Ticket created successfully. ID: {ticket['id']}"
-            )
+            print(f"Ticket created successfully. ID: {ticket['id']}")
 
     elif action == "status":
         if len(parts) < 2:
@@ -224,7 +221,7 @@ def main():
 
             handle_command(command)
 
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, TypeError) as error:
             print(f"Error: {error}")
 
 
