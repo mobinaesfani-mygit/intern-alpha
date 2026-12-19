@@ -3,6 +3,7 @@ import io
 
 from study_ops.errors import InvalidCardError
 from study_ops.models import make_card
+from study_ops.textnorm import normalize
 
 
 def import_deck(text):
@@ -30,7 +31,7 @@ def import_deck(text):
             errors.append((line, str(e)))
             continue
 
-        key = card["front"].casefold()
+        key = normalize(card["front"])
         if key in seen:
             errors.append((line, f"duplicate of line {seen[key]}"))
         else:
