@@ -4,3 +4,7 @@ class StudyOpsError(Exception):
 
 class InvalidCardError(StudyOpsError, ValueError):
     """Raised when a card breaks the card contract."""
+
+
+class StateError(StudyOpsError):
+    """The saved progress file cannot be used."""
