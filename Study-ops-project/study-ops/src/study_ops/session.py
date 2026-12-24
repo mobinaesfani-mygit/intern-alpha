@@ -5,24 +5,32 @@ from study_ops.leitner import plan, review
 
 
 def run_session(progress, cards, answers, today, limit=20):
+    if callable(answers):
+
+        def ask(card_id):
+            return answers(cards[card_id])
+    else:
+        left = {key: list(value) for key, value in answers.items()}
+
+        def ask(card_id):
+            typed = left.get(card_id)
+            return typed.pop(0) if typed else ""
+
     result = dict(progress)
-    log = []
-    seen = set()
     queue = deque(plan(list(progress.values()), today, limit))
-    typed = {key: deque(values) for key, values in answers.items()}
+    retried = set()
+    log = []
 
     while queue:
         card_id = queue.popleft()
-        left = typed.get(card_id)
-        given = left.popleft() if left else ""
+        correct = grade(cards[card_id], ask(card_id))["correct"]
 
-        correct = grade(cards[card_id], given)["correct"]
-        log.append((card_id, correct))
-
-        if card_id not in seen:
-            seen.add(card_id)
-            result[card_id] = review(result[card_id], correct, today)
+        if card_id not in retried:
+            result[card_id] = review(progress[card_id], correct, today)
             if not correct:
+                retried.add(card_id)
                 queue.append(card_id)
+
+        log.append((card_id, correct))
 
     return result, log
