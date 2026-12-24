@@ -96,9 +96,9 @@ def test_load_broken_json_raises_state_error(tmp_path):
 
 def test_load_unknown_version_raises_state_error(tmp_path):
     path = tmp_path / "state.json"
-    path.write_text('{"version": 2, "cards": []}', encoding="utf-8")
+    path.write_text('{"version": 3, "cards": []}', encoding="utf-8")
 
-    with pytest.raises(StateError, match="unknown state version: 2"):
+    with pytest.raises(StateError, match="unknown state version: 3"):
         load_state(str(path))
 
 
