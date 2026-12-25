@@ -47,9 +47,15 @@ uv run python card.py
 
 ```
 
-## projects
+## main projects
 
-[project-01](./week-01/day-6-project)
-[project-02](./week-02/day-6-project)
-[project-03](./week-03/day-6-project)
-[project-04](./week-04/day-6-project)
+- [Offline-support-assistant](./offline-support-assistant/)
+- [Study-Ops](./Study-ops-project/study-ops/)
+
+
+## weekly projects
+
+- [project-week-01](./week-01/day-6-project)
+- [project-week-02](./week-02/day-6-project)
+- [project-week-03](./week-03/day-6-project)
+- [project-week-04](./week-04/day-6-project)
