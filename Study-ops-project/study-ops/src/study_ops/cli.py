@@ -1,8 +1,8 @@
 import argparse
 from datetime import date
-from pathlib import Path
 
 from study_ops.errors import StudyOpsError
+from study_ops.files import read_deck_file
 from study_ops.importer import import_deck
 from study_ops.leitner import stats
 from study_ops.progress import card_id, sync_deck
@@ -31,8 +31,7 @@ def main(argv=None, ask=input, out=print):
     today = date.today().toordinal() if args.today is None else args.today
 
     try:
-        text = Path(args.deck).read_text(encoding="utf-8-sig")
-        deck, errors = import_deck(text)
+        deck, errors = import_deck(read_deck_file(args.deck))
         progress, added = sync_deck(load_state(args.state), deck, today)
 
         if args.command == "sync":
