@@ -7,7 +7,10 @@ def grade(card, given, tolerance=0.0):
 
     for answer in card["answers"]:
         if card["kind"] == "number":
-            ok = check_number(given, to_number(answer), tolerance)
+            expected = to_number(answer)
+            if expected is None:
+                expected = float(answer)
+            ok = check_number(given, expected, tolerance)
         else:
             ok = same_answer(given, answer)
 
