@@ -61,4 +61,4 @@ jobs:
         run: uv run ruff check .
 
       - name: Run tests
-        run: uv run pytest -v      
+        run: uv run pytest --cov=study_ops --cov-report=term-missing --cov-fail-under=90      
