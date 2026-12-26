@@ -72,3 +72,15 @@ def test_every_card_in_my_deck_accepts_its_own_answers():
     for card in cards:
         for answer in card["answers"]:
             assert grade(card, answer)["correct"], (card["front"], answer)
+
+
+def test_number_card_that_to_number_cannot_read():
+    cards, errors = import_deck(
+        "front,back,kind\n"
+        "Avogadro (exponent),6e23,number\n"
+        "Big number,1_000_000,number\n"
+    )
+
+    assert errors == []
+    assert grade(cards[0], "6e23") == {"correct": False, "matched": None}
+    assert grade(cards[1], "1000000") == {"correct": True, "matched": "1_000_000"}
