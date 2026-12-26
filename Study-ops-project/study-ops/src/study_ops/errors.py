@@ -8,3 +8,7 @@ class InvalidCardError(StudyOpsError, ValueError):
 
 class StateError(StudyOpsError):
     """The saved progress file cannot be used."""
+
+
+class DeckFileError(StudyOpsError):
+    """The deck file cannot be read."""
