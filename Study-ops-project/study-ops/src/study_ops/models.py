@@ -1,3 +1,5 @@
+import math
+
 from study_ops.errors import InvalidCardError
 
 KINDS = {"text", "number"}
@@ -19,8 +21,10 @@ def make_card(front, back, kind="text"):
     if clean_kind == "number":
         for answer in answers:
             try:
-                float(answer)
+                number = float(answer)
             except ValueError:
                 raise InvalidCardError(f"not a number: {answer}") from None
+            if not math.isfinite(number):
+                raise InvalidCardError(f"not a finite number: {answer}")
 
     return {"front": clean_front, "answers": answers, "kind": clean_kind}
