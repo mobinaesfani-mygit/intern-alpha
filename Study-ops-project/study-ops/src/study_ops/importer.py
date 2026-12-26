@@ -8,7 +8,7 @@ from study_ops.textnorm import normalize
 
 def import_deck(text):
     cards, errors, seen = [], [], {}
-    reader = csv.reader(io.StringIO(text))
+    reader = csv.reader(io.StringIO(text, newline=""))
 
     header = next(reader, None)
     if header is None:
