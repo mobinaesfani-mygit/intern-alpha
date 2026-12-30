@@ -35,3 +35,11 @@ def summary_by_kind(log, cards):
             counts["first_try"] += 1
 
     return totals
+
+
+def hardest_cards(progress, n):
+    if n <= 0:
+        return []
+    unlearned = [card for card in progress.values() if card["box"] < 5]
+    ranked = sorted(unlearned, key=lambda c: (c["box"], c["due"], c["id"]))
+    return [card["id"] for card in ranked[:n]]
