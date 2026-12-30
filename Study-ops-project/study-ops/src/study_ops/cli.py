@@ -2,7 +2,7 @@ import argparse
 from datetime import date
 
 from study_ops.errors import StudyOpsError
-from study_ops.files import read_deck_file
+from study_ops.files import append_card, read_deck_file
 from study_ops.importer import import_deck
 from study_ops.leitner import stats
 from study_ops.progress import card_id, sync_deck
@@ -23,6 +23,10 @@ def build_parser():
     review_cmd = commands.add_parser("review")
     review_cmd.add_argument("--limit", type=int, default=20)
     commands.add_parser("report")
+    add_cmd = commands.add_parser("add")
+    add_cmd.add_argument("front")
+    add_cmd.add_argument("back")
+    add_cmd.add_argument("--kind", default="text")
     return parser
 
 
@@ -31,6 +35,10 @@ def main(argv=None, ask=input, out=print):
     today = date.today().toordinal() if args.today is None else args.today
 
     try:
+        if args.command == "add":
+            card = append_card(args.deck, args.front, args.back, args.kind)
+            out(f"added: {card['front']}")
+            return 0
         deck, errors = import_deck(read_deck_file(args.deck))
         progress, added = sync_deck(load_state(args.state), deck, today)
 
