@@ -1,15 +1,22 @@
+RETRYABLE = {429, 500, 502, 503, 504}
+
+
+def is_retryable(outcome):
+    if isinstance(outcome, (TimeoutError, ConnectionError)):
+        return True
+    return outcome in RETRYABLE
+
+
 def retry(call, sleep, max_attempts=4):
-    attempt = 0
-    while True:
-        attempt += 1
-        if attempt > 50:  # emergency stop so the tests can finish
-            return "stopped", attempt
+    for attempt in range(1, max_attempts + 1):
         try:
-            status = call()
-        except Exception:
-            sleep(1)
-            continue
-        if status >= 400:
-            sleep(1)
-            continue
-        return status, attempt
+            outcome = call()
+        except (TimeoutError, ConnectionError) as e:
+            outcome = e
+
+        if not is_retryable(outcome) or attempt == max_attempts:
+            break
+        sleep(min(8, 0.5 * 2 ** (attempt - 1)))
+
+    result = outcome if isinstance(outcome, int) else type(outcome).__name__
+    return result, attempt
